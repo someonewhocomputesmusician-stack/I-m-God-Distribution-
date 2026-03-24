@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    },
+    "Release": {
+      "title": "Release",
+      "description": "A music or video release to be distributed",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "type": { "type": "string", "enum": ["audio", "video"] },
+        "audioUrl": { "type": "string", "format": "uri" },
+        "videoUrl": { "type": "string", "format": "uri" },
+        "coverUrl": { "type": "string", "format": "uri" },
+        "status": { "type": "string", "enum": ["pending", "distributed", "removed"] },
+        "platforms": {
+          "type": "object",
+          "properties": {
+            "youtube": { "type": "boolean" },
+            "audiomack": { "type": "boolean" },
+            "bandcamp": { "type": "boolean" },
+            "soundcloud": { "type": "boolean" },
+            "vevo": { "type": "boolean" },
+            "xite": { "type": "boolean" },
+            "pluto": { "type": "boolean" },
+            "apple": { "type": "boolean" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" },
+        "violationReason": { "type": "string" }
+      },
+      "required": ["title", "artist", "type", "status", "userId", "createdAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "A news article or blog post",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "author": { "type": "string" },
+        "imageUrl": { "type": "string", "format": "uri" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "author", "createdAt"]
+    },
+    "Newsletter": {
+      "title": "Newsletter Subscription",
+      "description": "A user's newsletter subscription",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "subscribedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "subscribedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/releases/{releaseId}": {
+      "schema": "Release",
+      "description": "Music releases"
+    },
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "News articles"
+    },
+    "/newsletter/{subId}": {
+      "schema": "Newsletter",
+      "description": "Newsletter subscriptions"
+    }
+  }
+}
